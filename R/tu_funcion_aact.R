@@ -14,10 +14,10 @@
 #' mi_funcion("Spain")
 #' }
 mi_funcion <- function(country = "Spain") {
-  usuario <- Sys.getenv("aact_u13179")
-  clave <- Sys.getenv("6b6D5MS20H5tpBfIZf1X")
+  usuario <- Sys.getenv("AACT_USER")
+  clave <- Sys.getenv("AACT_PASSWORD")
 
-  if (usuario == "aact_u13179" || clave == "6b6D5MS20H5tpBfIZf1X") {
+  if (usuario == "AACT_USER" || clave == "AACT_PASSWORD") {
     stop("Configura AACT_USER y AACT_PASSWORD en tu archivo .Renviron.")
   }
 
@@ -25,8 +25,8 @@ mi_funcion <- function(country = "Spain") {
                          dbname = "aact",
                          host = "aact-db.ctti-clinicaltrials.org",
                          port = 5432,
-                         user = "aact_u13179",
-                         password = "6b6D5MS20H5tpBfIZf1X"
+                         user = "AACT_USER",
+                         password = "AACT_PASSWORD"
   )
 
   on.exit(DBI::dbDisconnect(con), add = TRUE)
