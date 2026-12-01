@@ -25,8 +25,8 @@
                           dbname = "aact",
                           host = "aact-db.ctti-clinicaltrials.org",
                           port = 5432,
-                          user = "aact_u13179",
-                          password = "6b6D5MS20H5tpBfIZf1X"
+                          user = "AACT_USER",
+                          password = "AACT_PASSWORD"
    )
    on.exit(DBI::dbDisconnect(con), add = TRUE)
 
