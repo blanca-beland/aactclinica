@@ -24,7 +24,7 @@ Al llamar la función, recuerde que debe nombrar el país que desee consultar en
 library(aactclinica)
 mi_funcion("Spain")
 mi_funcion("Paraguay")
-#ejemplo_incorrecto:
+#ejemplo incorrecto:
 mi_funcion("España")
 ```
 
