@@ -1,26 +1,30 @@
-
 # aactclinica
 
 <!-- badges: start -->
 <!-- badges: end -->
 
-The goal of aactclinica is to ...
+Este paquete contiene una simple función original que muestra la cantidad de ensayos clínicos (de la base de datos de AACT) realizados en cada país por año, al consultas las tablas ctgov.studies y ctgov.countries
 
-## Installation
+## Instalación
 
-You can install the development version of aactclinica from [GitHub](https://github.com/) with:
+Puede instalar este paquete desde [GitHub](https://github.com/) mediante:
 
 ``` r
 # install.packages("pak")
 pak::pak("blanca-beland/aactclinica")
 ```
 
-## Example
+## Cómo utilizar
 
-This is a basic example which shows you how to solve a common problem:
+Primero de todo, debe sustituir 'AACT_USER' y 'AACT_PASSWORD' dentro del código del paquete por sus propias credenciales. Puede consultarlas al iniciar sesión en 'https://aact.ctti-clinicaltrials.org/', en la sección 'Database Access' de los ajustes. Puede guardarlas en el archivo .Renviron como AACT_USER=usuario y AACT_PASSWORD=contraseña (en líneas sepparadas)
+
+Al llamar la función, recuerde que debe nombrar el país que desee consultar en inglés, ya que está consultando una base de datos estadounidense.
 
 ``` r
 library(aactclinica)
-## basic example code
+mi_funcion("Spain")
+mi_funcion("Paraguay")
+#ejemplo_incorrecto:
+mi_funcion("España")
 ```
 

@@ -10,11 +10,12 @@ mi_funcion(country = "Spain")
 \item{country}{Nombre del pais en ingles, ej. "Spain".}
 }
 \value{
-Un data.frame con `anio` y `num_ensayos`.
+Un data.frame con `anio` y `num_ensayos` y su gráfico correspondiente.
 }
 \description{
-Cruza `ctgov.studies` con `ctgov.countries` y cuenta los ensayos
-que empezaron cada anio en el pais indicado.
+Cruza `ctgov.studies` con `ctgov.countries`, cuenta los ensayos
+que empezaron cada anio en el pais indicado y muestra gráficamente
+los resultados.
 }
 \examples{
 \dontrun{

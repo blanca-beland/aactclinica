@@ -1,11 +1,12 @@
 #' Ensayos clinicos por año de inicio en un pais
 #'
-#' Cruza `ctgov.studies` con `ctgov.countries` y cuenta los ensayos
-#' que empezaron cada anio en el pais indicado.
+#' Cruza `ctgov.studies` con `ctgov.countries`, cuenta los ensayos
+#' que empezaron cada anio en el pais indicado y muestra gráficamente
+#' los resultados.
 #'
 #' @param country Nombre del pais en ingles, ej. "Spain".
 #'
-#' @return Un data.frame con `anio` y `num_ensayos`.
+#' @return Un data.frame con `anio` y `num_ensayos` y su gráfico correspondiente.
 #' @export
 #'
 #' @examples
@@ -13,10 +14,10 @@
 #' mi_funcion("Spain")
 #' }
 mi_funcion <- function(country = "Spain") {
-  usuario <- Sys.getenv("ACCT_USER")
-  clave <- Sys.getenv("AACT_PASSWORD")
+  usuario <- Sys.getenv("aact_u13179")
+  clave <- Sys.getenv("6b6D5MS20H5tpBfIZf1X")
 
-  if (usuario == "AACT_USER" || clave == "AACT_PASSWORD") {
+  if (usuario == "aact_u13179" || clave == "6b6D5MS20H5tpBfIZf1X") {
     stop("Configura AACT_USER y AACT_PASSWORD en tu archivo .Renviron.")
   }
 
@@ -24,8 +25,8 @@ mi_funcion <- function(country = "Spain") {
                          dbname = "aact",
                          host = "aact-db.ctti-clinicaltrials.org",
                          port = 5432,
-                         user = "AACT_USER",
-                         password = "AACT_PASSWORD"
+                         user = "aact_u13179",
+                         password = "6b6D5MS20H5tpBfIZf1X"
   )
 
   on.exit(DBI::dbDisconnect(con), add = TRUE)
@@ -40,8 +41,14 @@ mi_funcion <- function(country = "Spain") {
     GROUP BY EXTRACT(YEAR FROM s.start_date)
     ORDER BY num_ensayos DESC, anio;
   "
-  DBI::dbGetQuery(
-    con,
-    mi_consulta_sql,
-    params = list(country))
+  ensayos <- DBI::dbGetQuery(con, mi_consulta_sql, params = list(country))
+  ensayos$num_ensayos <- as.numeric(ensayos$num_ensayos)
+
+  if (nrow(ensayos) > 0) {
+    graf <- ensayos[order(ensayos$anio), ]   # orden cronológico
+    graphics::barplot(height=graf$num_ensayos, names.arg=graf$anio, las=2, col="steelblue2", main=paste("Clinical trials per year:", country), xlab="Year", ylab="Clinical trials"
+    )
+  }
+
+  ensayos
 }
