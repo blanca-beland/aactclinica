@@ -18,3 +18,5 @@ Imports:
     DBI,
     RPostgres
 Config/roxygen2/version: 8.1.1
+URL: https://github.com/blanca-beland/aactclinica
+BugReports: https://github.com/blanca-beland/aactclinica/issues
