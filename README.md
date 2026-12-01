@@ -3,7 +3,7 @@
 <!-- badges: start -->
 <!-- badges: end -->
 
-Este paquete contiene una simple función original que muestra la cantidad de ensayos clínicos (de la base de datos de AACT) realizados en cada país por año, al consultas las tablas ctgov.studies y ctgov.countries
+Este paquete contiene una simple función original que muestra la cantidad de ensayos clínicos (de la base de datos de AACT) realizados en cada país por año (textual y gráficamente), al consultar las tablas ctgov.studies y ctgov.countries
 
 ## Instalación
 
